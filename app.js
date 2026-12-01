@@ -8,13 +8,13 @@ const graphType = document.getElementById('graphTypeSelect');
 // All chart.js options
 const chartOptions = {
     bar: "Bar Graph",
-    bubble: "Bubble Graph",
+    //bubble: "Bubble Graph",
     pie: "Pie Chart",
     doughnut: "Doughnut Chart",
     line: "Line Graph",
     polarArea: "Polar-Area Graph",
     radar: "Radar Graph",
-    scatter: "Scatter-plot Graph"
+    //scatter: "Scatter-plot Graph"
 };
 
 Object.entries(chartOptions).forEach(([key, label]) => {
@@ -30,7 +30,7 @@ const yValue = document.getElementById('yValue');
 const xValue = document.getElementById('xValue');
 
 // PLACEHOLDER
-let options = ["Motor Voltage", "Time"];
+let options = ["timestamp", "Date", "Time", "Keyswitch", "Reverse Switch", "User 1 Input Percent", "Throttle %", "Battery Voltage", "Motor Voltage", "Motor Current", "Motor Temperature", "Battery Temperature", "Fan Status", "Global_Shutdown", "Range_Alarm", "HPD Ran", "Relay Status", "Overcurrent", "Precharge_Fail", "LOBAT", "HIBAT", "Overtemp", "Undertemp", "Hi_HThrot_Overange", "Lo_HThrot_Overange", "Hi_LThrot_Overange", "Lo_LThrot_Overange", "Bad Vars", "Bad Vars Code", "Throttle Position", "Throttle Pointer", "Overtemp Cap", "RPM"];
 
 options.forEach((item) => {
     const yOption = document.createElement("option");
