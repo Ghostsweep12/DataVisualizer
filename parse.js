@@ -8,6 +8,10 @@ export function getChartLabels(data, key) {
     return data.map((row) => {return row[key];});
 }
 
+export function getAllOptions(data) {
+    return Object.keys(data[0]);
+}
+
 export function buildDatasets(data, yKey, index = 0) {
     const color = [
         "rgb(255, 0, 0)",     // Red
