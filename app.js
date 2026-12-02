@@ -56,6 +56,8 @@ let chart = new Chart(ctx, {
         datasets: [buildDatasets(data, yValue.value, yValue.selectedIndex)]
     },
     options: {
+        responsive: true,
+        maintainAspectRatio: false,
         datasets: {
             bar: {
                 grouped: false,
