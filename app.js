@@ -1,6 +1,11 @@
 import { fetchData, getChartLabels, buildDatasets, getAllOptions } from "./parse.js"
 
 // JSON file
+const fileSelect = document.getElementById('files');
+
+fileSelect.addEventListener("change", () => {
+    
+})
 let data = fetchData();
 
 // Chart chooser element
@@ -56,13 +61,9 @@ let chart = new Chart(ctx, {
         datasets: [buildDatasets(data, yValue.value, yValue.selectedIndex)]
     },
     options: {
+        scales: {},
         responsive: true,
-        maintainAspectRatio: false,
-        datasets: {
-            bar: {
-                grouped: false,
-            }
-        }
+        maintainAspectRatio: false
     }
 });
 
@@ -76,30 +77,8 @@ xValue.addEventListener("change", refreshChart);
 yValue.addEventListener("change", refreshChart);
 
 graphType.addEventListener("change", () => {
-    if (graphType.value === "bar") {
-        chart.config.type = "bar";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "pie") {
-        chart.config.type = "pie";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "line") {
-        chart.config.type = "line";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "bubble") {
-        chart.config.type = "bubble";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "doughnut") {
-        chart.config.type = "doughnut";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "polarArea") {
-        chart.config.type = "polarArea";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "radar") {
-        chart.config.type = "radar";
-        chart.config.options.scales = {};
-    } else if (graphType.value === "scatter") {
-        chart.config.type = "scatter";
-        chart.config.options.scales = {};                
-    }
+    const type = graphType.value;
+    chart.config.type = type;
+    chart.config.options.scales = {};
     chart.update();
 });
