@@ -14,13 +14,11 @@ const graphType = document.getElementById('graphTypeSelect');
 // All chart.js options
 const chartOptions = {
     bar: "Bar Graph",
-    //bubble: "Bubble Graph",
+    line: "Line Graph",
     pie: "Pie Chart",
     doughnut: "Doughnut Chart",
-    line: "Line Graph",
     polarArea: "Polar-Area Graph",
-    radar: "Radar Graph",
-    //scatter: "Scatter-plot Graph"
+    radar: "Radar Graph"
 };
 
 Object.entries(chartOptions).forEach(([key, label]) => {
