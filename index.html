@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fast-xml-parser/5.12.1/fxparser.min.js"></script>
 </head>
 <body>
     <h1>KARP Universal Data Visualizer &#x1F41F</h1> <h5>Created by: Tai, Alex, Riley, Preston</h5>
@@ -11,7 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
         <div class="upload">
-            <input type="file" id="files" multiple />
+            <input type="file" id="files" multiple accept=".json,.csv,.tsv,.xml,.txt" />
         </div>
         
         <select id="graphTypeSelect" name="Graph Type" class="button">
@@ -19,12 +21,15 @@
         </select>
 
         <select id="xValue" name="X-Axis" class="button">
-            <option>Select X value</option>
+            <option value="">Select X value</option>
         </select>
 
-        <select id="yValue" name="Y-Axis" class="button">
-            <option>Select Y value(s)</option>
-        </select>
+        <div class="dropdown-container" id="yDropdownContainer">
+            <button type="button" id="yDropdownButton" class="button">Select Y value(s)</button>
+            <div id="yDropdownContent" class="dropdown-content">
+                <!-- checkboxes populated dynamically -->
+            </div>
+        </div>
 
         <div class="rectangle">
             <canvas id="myChart"></canvas>

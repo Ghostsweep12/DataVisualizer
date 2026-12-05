@@ -1,12 +1,10 @@
-import { fetchData, getChartLabels, buildDatasets, getAllOptions } from "./parse.js"
+import { parseFile, getChartLabels, buildDatasets, getAllOptions } from "./parse.js";
 
-// JSON file
+// Combined data from uploaded files
+let data = [];
+
+// File input element
 const fileSelect = document.getElementById('files');
-
-fileSelect.addEventListener("change", () => {
-    
-})
-let data = fetchData();
 
 // Chart chooser element
 const graphType = document.getElementById('graphTypeSelect');
@@ -28,24 +26,108 @@ Object.entries(chartOptions).forEach(([key, label]) => {
     graphType.appendChild(option);
 });
 
-// Y chooser element
-const yValue = document.getElementById('yValue');
 // X chooser element
 const xValue = document.getElementById('xValue');
 
-// Options for x and y
-let options = getAllOptions(data);
+// Multi checkbox select Y dropdown element
+const yDropdownContainer = document.getElementById('yDropdownContainer');
+const yDropdownButton = document.getElementById('yDropdownButton');
+const yDropdownContent = document.getElementById('yDropdownContent');
 
-options.forEach((item) => {
-    const yOption = document.createElement("option");
-    yOption.value = item;
-    yOption.textContent = item;
-    yValue.appendChild(yOption);
+// Toggle dropdown visibility
+yDropdownButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isVisible = yDropdownContent.style.display === 'block';
+    yDropdownContent.style.display = isVisible ? 'none' : 'block';
+});
 
-    const xOption = document.createElement("option");
-    xOption.value = item;
-    xOption.textContent = item;
-    xValue.appendChild(xOption);
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+    if (!yDropdownContainer.contains(e.target)) {
+        yDropdownContent.style.display = 'none';
+    }
+});
+
+function getSelectedYValues() {
+    const checkboxes = yDropdownContent.querySelectorAll('input[type="checkbox"]:checked');
+    return Array.from(checkboxes).map((cb) => cb.value);
+}
+
+function updateYDropdownButtonText() {
+    const selected = getSelectedYValues();
+    if (selected.length === 0) {
+        yDropdownButton.textContent = "Select Y value(s)";
+    } else if (selected.length === 1) {
+        yDropdownButton.textContent = selected[0];
+    } else {
+        yDropdownButton.textContent = `${selected.length} Y values selected`;
+    }
+}
+
+function populateOptions() {
+    const previousX = xValue.value;
+    const previousY = new Set(getSelectedYValues());
+
+    const options = getAllOptions(data);
+
+    // Populate X-Axis select
+    xValue.innerHTML = '<option value="">Select X value</option>';
+    options.forEach((item) => {
+        const xOption = document.createElement("option");
+        xOption.value = item;
+        xOption.textContent = item;
+        xValue.appendChild(xOption);
+    });
+
+    if (options.includes(previousX)) {
+        xValue.value = previousX;
+    }
+
+    // Populate Y-Axis checkboxes
+    yDropdownContent.innerHTML = '';
+    options.forEach((item) => {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = item;
+        checkbox.checked = previousY.has(item);
+        checkbox.addEventListener("change", () => {
+            updateYDropdownButtonText();
+            refreshChart();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" " + item));
+        yDropdownContent.appendChild(label);
+    });
+
+    updateYDropdownButtonText();
+}
+
+// Handle multiple file selection and append parsed data
+fileSelect.addEventListener("change", async () => {
+    const files = Array.from(fileSelect.files);
+    if (files.length === 0) return;
+
+    const results = await Promise.all(
+        files.map(async (file) => {
+            try {
+                return await parseFile(file);
+            } catch (err) {
+                console.error(`Error parsing file ${file.name}:`, err);
+                return [];
+            }
+        })
+    );
+
+    results.forEach((rows) => {
+        if (Array.isArray(rows) && rows.length > 0) {
+            data = data.concat(rows);
+        }
+    });
+
+    populateOptions();
+    refreshChart();
 });
 
 // Chart element
@@ -55,8 +137,8 @@ const ctx = document.getElementById('myChart');
 let chart = new Chart(ctx, {
     type: "bar",
     data: {
-        labels: getChartLabels(data, xValue.value),
-        datasets: [buildDatasets(data, yValue.value, yValue.selectedIndex)]
+        labels: [],
+        datasets: []
     },
     options: {
         scales: {},
@@ -66,13 +148,15 @@ let chart = new Chart(ctx, {
 });
 
 function refreshChart() {
-    chart.config.data.labels = getChartLabels(data, xValue.value);
-    chart.config.data.datasets = [buildDatasets(data, yValue.value, yValue.selectedIndex)];
+    const xKey = xValue.value;
+    const yKeys = getSelectedYValues();
+
+    chart.config.data.labels = xKey ? getChartLabels(data, xKey) : [];
+    chart.config.data.datasets = buildDatasets(data, yKeys);
     chart.update();
 }
 
 xValue.addEventListener("change", refreshChart);
-yValue.addEventListener("change", refreshChart);
 
 graphType.addEventListener("change", () => {
     const type = graphType.value;
