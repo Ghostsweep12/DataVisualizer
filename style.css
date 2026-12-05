@@ -31,13 +31,6 @@ body {
   height: 100%;
 }
 
-hr {
-  border: none;
-  height: 2px;
-  background-color: rgb(155, 164, 167);
-  width: 28%;
-  margin: 1.75% 0.5% 0.5% 0.25%; /* top, right, bottom, left */
-}
 h1 {
   height: 0px;
   background-color: #000000;
@@ -47,7 +40,7 @@ h5 {
   height: 0px;
   background-color: #000000;
   text-align: right;
-  margin: 0.5% 1.5% 0.5% 0.5%; /* top, right, bottom, left */
+  margin: 0.5% 1.5% 2% 0.5%; /* top, right, bottom, left */
 }
 .rectangle {
   width: 100%;
