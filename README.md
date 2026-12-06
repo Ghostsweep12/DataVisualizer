@@ -1,1 +1,2 @@
-# DataVisualizer
+# KARP Universal Data Visualizer
+The Universal Data Visualizer is a web application that interprets data (in common formats like JSON, CSV, XML, TXT) and displays selected data points as a chart/graph depending on the user's choice.
