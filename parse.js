@@ -62,7 +62,7 @@ function parseCSV(text) {
             return result.data.filter(row => {
                 if (!row || typeof row !== 'object') return false;
                 const values = Object.values(row);
-                return values.some(v => v !== null && v !== undefined && String(v).trim() !== '' && !String(v).includes('----------'));
+                return values.some(v => v !== null && v !== undefined && String(v).trim() !== '');
             });
         }
     }
