@@ -45,10 +45,6 @@ function parseCSV(text) {
         let headerLineIdx = 0;
         for (let i = 0; i < Math.min(lines.length, 15); i++) {
             const line = lines[i];
-            if (line.includes('Date') || line.includes('timestamp') || line.includes('Keyswitch')) {
-                headerLineIdx = i;
-                break;
-            }
         }
 
         const cleanedText = lines.slice(headerLineIdx).join('\n');
